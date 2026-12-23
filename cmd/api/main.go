@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/Pizzaro-org/user-service/internal/server"
+	"github.com/Pizzaro-org/user-service/internal/users"
 	_ "github.com/jackc/pgx/v5/stdlib"
 )
 
@@ -26,6 +27,7 @@ func main() {
 		log.Fatal("SERVICE_TOKEN is required")
 	}
 	api := http.NewServeMux()
+	users.Register(api, db)
 	srv := &http.Server{
 		Addr:              ":8080",
 		Handler:           server.New(db, api, token),
