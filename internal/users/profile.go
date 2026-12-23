@@ -65,6 +65,7 @@ func sendProfile(w http.ResponseWriter, row *sql.Row) {
 	respond(w, 200, p)
 }
 func Register(mux *http.ServeMux, db *sql.DB) {
+	registerHistory(mux, db)
 	registerManagement(mux, db)
 	mux.HandleFunc("GET /api/user/{id}", func(w http.ResponseWriter, r *http.Request) {
 		id, ok := userID(w, r)
