@@ -1,2 +1,2 @@
-image: pizzaro/user-service:379ddf247221
+image: ghcr.io/pizzaro-org/user-service:sha-82614cdedd446608b70a72e6d4952c41468d593a
 secretName: app-user-service
