@@ -1,0 +1,2 @@
+image: pizzaro/user-service:379ddf247221
+secretName: app-user-service
